@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunpatch Hollow — a market-garden game</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <span id="brand-leaf" aria-hidden="true"></span>
+      <div>
+        <h1>Sunpatch Hollow</h1>
+        <p id="brand-sub">Grow the valley's finest market garden</p>
+      </div>
+    </div>
+    <div id="hud">
+      <div class="hud-chip" id="hud-coins"><span class="hud-label">Coins</span><strong id="coins-value">0</strong></div>
+      <div class="hud-chip" id="hud-day"><span class="hud-label">Day</span><strong id="day-value">1</strong></div>
+      <div class="hud-chip" id="hud-energy"><span class="hud-label">Energy</span><strong id="energy-value">20</strong></div>
+      <div class="hud-chip" id="hud-weather"><span class="hud-label">Today</span><strong id="weather-value">Sunny</strong></div>
+      <button id="end-day" type="button">End Day &#9654;</button>
+    </div>
+  </header>
+
+  <main id="layout">
+    <section id="garden-wrap">
+      <canvas id="garden" width="880" height="528" aria-label="Sunpatch Hollow garden beds. Click a plot to use the selected tool."></canvas>
+      <div id="toolbelt" role="toolbar" aria-label="Gardening tools">
+        <button class="tool" id="tool-hand" type="button"><span class="tool-icon tool-icon-hand"></span>Harvest hand<kbd>Q</kbd></button>
+        <button class="tool" id="tool-seeds" type="button"><span class="tool-icon tool-icon-seeds"></span>Seed pouch<kbd>W</kbd></button>
+        <button class="tool" id="tool-can" type="button"><span class="tool-icon tool-icon-can"></span>Watering can <em id="can-level">8/8</em><kbd>E</kbd></button>
+        <button class="tool" id="tool-trowel" type="button"><span class="tool-icon tool-icon-trowel"></span>Trowel<kbd>R</kbd></button>
+        <button id="refill-can" type="button">Refill at well</button>
+      </div>
+      <div id="seedrow" aria-label="Seed selection"></div>
+      <p id="hint-line">Click a plot to work it. Arrows move the gardener, Space works the plot, Enter ends the day.</p>
+    </section>
+
+    <aside id="rail">
+      <section class="panel" id="calendar-panel">
+        <h2><span id="season-name">Verdant</span> calendar</h2>
+        <p id="season-note">Snappeas and Frostleaf love this season.</p>
+        <div id="calendar-grid"></div>
+        <div id="forecast-row"></div>
+        <div id="goal-box">
+          <div id="goal-label">Season goal</div>
+          <div id="goal-text">Harvest 8 crops</div>
+          <div id="goal-bar"><div id="goal-fill"></div></div>
+          <div id="goal-count">0 / 8</div>
+        </div>
+      </section>
+
+      <section class="panel" id="inventory-panel">
+        <h2>Seed &amp; harvest inventory</h2>
+        <h3>Seeds in pouch</h3>
+        <ul id="seed-list"></ul>
+        <h3>Harvest basket</h3>
+        <ul id="harvest-list"></ul>
+        <div id="sell-row">
+          <span id="basket-value">Basket worth 0 coins</span>
+          <button id="sell-all" type="button">Sell harvest</button>
+        </div>
+      </section>
+
+      <section class="panel" id="plot-panel">
+        <h2>Plot inspector</h2>
+        <p id="plot-info">Pick a plot to see its soil and crop.</p>
+      </section>
+    </aside>
+  </main>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div id="summary" hidden>
+  <div id="summary-card">
+    <h2 id="summary-title">Day 1 done</h2>
+    <ul id="summary-lines"></ul>
+    <button id="summary-ok" type="button">Start the new day</button>
+  </div>
+</div>
+
+<div id="welcome">
+  <div id="welcome-card">
+    <h2>Welcome to Sunpatch Hollow</h2>
+    <p>Four raised beds, six crops, four turning seasons. Plant what the season rewards, keep the soil moist but never drowned, and sell your harvest at the market stall.</p>
+    <ul>
+      <li><strong>Seed pouch</strong> plants the seed you picked below the beds.</li>
+      <li><strong>Watering can</strong> wets one plot; refill it at the well when it runs dry.</li>
+      <li><strong>Harvest hand</strong> picks ripe crops into your basket.</li>
+      <li><strong>Trowel</strong> tills empty soil richer, or clears a wilted plant.</li>
+      <li>Every <strong>End Day</strong> grows your crops by soil, water and season.</li>
+    </ul>
+    <button id="welcome-start" type="button">Start gardening</button>
+  </div>
+</div>
+
+<script type="module" src="./src/boot.js"></script>
+</body>
+</html>
